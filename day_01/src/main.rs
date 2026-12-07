@@ -54,14 +54,13 @@ fn count_numbers(content: &str) -> HashMap<i32, usize> {
 }
 
 
-fn extract_max_numbers(content: &str) -> Vec<i32> {
+fn extract_numbers(content: &str, max: bool) -> Vec<i32> {
     let scores = count_numbers(content);
-    get_max_three(scores)
-}
-
-fn extract_min_numbers(content: &str) -> Vec<i32> {
-    let scores = count_numbers(content);
-    get_min_three(scores)
+    if max {
+        get_max_three(scores)
+    } else {
+        get_min_three(scores)
+    }
 }
 
 
@@ -69,11 +68,11 @@ fn main() {
     let content = std::fs::read_to_string("./input.txt")
         .expect("File error");
         
-    let max_numbers = extract_max_numbers(&content);
+    let max_numbers = extract_numbers(&content, true);
     let max_result : i32 = max_numbers.iter().product();
     println!("Max : {}", max_result);
     
-    let min_numbers = extract_min_numbers(&content);
+    let min_numbers = extract_numbers(&content, false);
     let min_result : i32 = min_numbers.iter().product();
     println!("Min : {}", min_result);
 }
